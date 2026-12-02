@@ -539,3 +539,28 @@ footer { padding: 25px 8%; color: #e8dfcf; background-color: #111d19; text-align
     nav a { display: inline-block; margin: 4px 6px; }
     .secao { padding: 40px 5%; }
 }
+/* BOTÃO SALVAR */
+
+.botao-salvar {
+    margin-top: 12px;
+    padding: 8px 14px;
+    background-color: transparent;
+    color: #765224;
+    border: 1px solid #c79b50;
+    border-radius: 4px;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.botao-salvar:hover {
+    background-color: #c79b50;
+    color: #191c17;
+}
+
+.botao-salvar.salvo {
+    background-color: #c79b50;
+    color: #191c17;
+    font-weight: bold;
+}
