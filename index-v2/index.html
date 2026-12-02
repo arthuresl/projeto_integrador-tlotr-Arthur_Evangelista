@@ -1087,5 +1087,67 @@
     <footer>
         
     </footer>
+    <script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    let salvos = JSON.parse(localStorage.getItem("ardaSalvos")) || [];
+
+    const elementos = document.querySelectorAll(".card-personagem, .item");
+
+    elementos.forEach(function (elemento, index) {
+
+        const titulo = elemento.querySelector("h3, h4");
+
+        if (!titulo) return;
+
+        const nome = titulo.textContent.trim();
+
+        const secao = elemento.closest("section");
+        const tituloSecao = secao
+            ? secao.querySelector("h2")
+            : null;
+
+        const categoria = tituloSecao
+            ? tituloSecao.textContent.trim()
+            : "Personagem";
+
+        const id = categoria + "-" + nome;
+
+        const botao = document.createElement("button");
+        botao.classList.add("botao-salvar");
+
+        function atualizarBotao() {
+            const salvo = salvos.some(item => item.id === id);
+
+            botao.textContent = salvo ? "♥ Salvo" : "♡ Salvar";
+            botao.classList.toggle("salvo", salvo);
+        }
+
+        botao.addEventListener("click", function () {
+
+            const posicao = salvos.findIndex(item => item.id === id);
+
+            if (posicao === -1) {
+                salvos.push({
+                    id: id,
+                    nome: nome,
+                    categoria: categoria
+                });
+            } else {
+                salvos.splice(posicao, 1);
+            }
+
+            localStorage.setItem("ardaSalvos", JSON.stringify(salvos));
+
+            atualizarBotao();
+        });
+
+        elemento.appendChild(botao);
+
+        atualizarBotao();
+    });
+
+});
+</script>
 </body>
 </html>
